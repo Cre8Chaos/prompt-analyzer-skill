@@ -5,6 +5,17 @@
 **Database URL:** https://www.notion.so/2ed3bfa501a58013af7bd68e3b85ea63
 **Data Source ID:** `collection://2ed3bfa5-01a5-805d-88d1-000b4b193e4a`
 **UUID (for MCP parent):** `2ed3bfa5-01a5-805d-88d1-000b4b193e4a`
+**Default view (for queries):** https://www.notion.so/2ed3bfa501a58013af7bd68e3b85ea63?v=2ed3bfa501a5806a9b79000c15e83e2c
+
+---
+
+## Projects Database (for `🉑 Projects` relation)
+
+**Database URL:** https://www.notion.so/2a03bfa501a580d39605e7d2fe002483
+**Data Source ID:** `collection://2a03bfa5-01a5-8067-9320-000be2cb22d1`
+**Query view (all projects):** https://www.notion.so/2a03bfa501a580d39605e7d2fe002483?v=34a3bfa501a5812480ea000c11289bbf
+
+Always query this view at analysis time to get current project pages — the list grows over time. Use the `url` field of each result as the relation value.
 
 ---
 
@@ -28,9 +39,12 @@
       "Practicality Score": 7,
       "Legitimacy": "Legit",
       "Status": "Untested",
-      "date:Date Added:start": "2026-04-29"
+      "Business Fit": "[\"Cre8 Your Success\", \"Cre8 Your Brand\"]",
+      "🉑 Projects": "[\"https://www.notion.so/35a3bfa501a581e3ae42dfaa07901727\"]",
+      "Results Notes": "",
+      "date:Date Added:start": "2026-05-08"
     },
-    "content": "## Original Prompt\n[verbatim]\n\n## Legitimacy Analysis\nVerdict: Legit\n[explanation]\n\n## Refined Prompt\n[rewrite]\n\n## Use Case & Application\n[description]\n\n## Score Reasoning\nPracticality Score: 7/10\n[reasoning]\n\n## Notes\nNone."
+    "content": "## Original Prompt\n[verbatim]\n\n## Legitimacy Analysis\nVerdict: Legit\n[explanation]\n\n## Refined Prompt\n[rewrite]\n\n## Use Case & Application\n[description]\n\n## Business Fit\n- Cre8 Your Success: [why]\n- Cre8 Your Brand: [why]\n\n## Project Fit\n- ScholarPath — Platform Launch & Funding (https://www.notion.so/35a3bfa501a581e3ae42dfaa07901727): [why]\n\n## Score Reasoning\nPracticality Score: 7/10\n[reasoning]\n\n## Notes\nNone."
   }]
 }
 ```
@@ -46,12 +60,29 @@
 | `Category` | select | Content, Automation, Analysis, Sales, Marketing, Customer Support, Research, Other |
 | `Use Case` | text | Free-text description |
 | `Source` | text | e.g. "Twitter / @username" or "Unknown" |
-| `Tags` | multi_select | JSON array: `'["ChatGPT", "Claude", "GPT-4", "n8n", "Marketing", "SEO", "Email", "Social Media", "AI Agent"]'` |
+| `Tags` | multi_select | JSON array: `["ChatGPT", "Claude", "GPT-4", "n8n", "Marketing", "SEO", "Email", "Social Media", "AI Agent"]` |
 | `Rating` | select | See star rating values below |
 | `Practicality Score` | number | Integer 1–10 |
 | `Legitimacy` | select | Legit, Vague-Generic, Overhyped, Prompt Injection |
-| `Status` | status | Always set to "Untested" on creation |
-| `date:Date Added:start` | date | ISO date string: YYYY-MM-DD |
+| `Status` | status | Untested, Tested, Production, Archived |
+| `Business Fit` | multi_select | JSON array: `["Cre8 Your Success", "Cre8", "Cre8 Your Life", "Cre8 Your World", "Cre8 Your Brand"]` |
+| `🉑 Projects` | relation | JSON array of Notion page URLs from the Projects DB query |
+| `Results Notes` | text | Empty on creation; populated via Review mode after testing |
+| `date:Date Added:start` | date | ISO date YYYY-MM-DD |
+| `date:Last Used:start` | date | ISO date YYYY-MM-DD; updated via Review mode |
+
+---
+
+## Status Values
+
+| Value | Group | When to use |
+|---|---|---|
+| `Untested` | to_do | Default on save — haven't tried it yet |
+| `Tested` | in_progress | Tried it; outcome inconclusive or still evaluating |
+| `Production` | complete | Working — actively in use, valuable |
+| `Archived` | complete | Tested and didn't work, OR retired from active use |
+
+To add new statuses (e.g. `Generating Revenue`, `Killed`), update them directly in the Notion UI on the Status property — no skill change needed. Then add them to this table.
 
 ---
 
