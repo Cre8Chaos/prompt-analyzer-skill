@@ -100,6 +100,23 @@ Use these exact strings for the `Rating` property:
 
 ---
 
+## Page Body Revision Format (for Update flow)
+
+When updating an existing prompt rather than creating a new one (dedupe → "update" path), append a revision block to the bottom of the page body:
+
+```
+## Revision YYYY-MM-DD
+**Source:** [new source — e.g., "Twitter / @newhandle"]
+**What's new:** [one-line summary of what was added or sharpened]
+**Folded into:** [which fields changed — e.g., "Prompt Text + Use Case"]
+```
+
+Use `notion-update-page` with `command: update_content` and a `content_updates` entry that anchors on the last existing line of the page body. If the body is short or the anchor is ambiguous, use `replace_content` with the full new body.
+
+Multiple revisions stack chronologically — never overwrite older revision blocks. They serve as the audit trail for how the prompt evolved.
+
+---
+
 ## SOPs & Build Library (for SOP tracking)
 
 **Database URL:** https://www.notion.so/5357247630a24e3c897873bd573d2a4c
