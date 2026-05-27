@@ -1,6 +1,6 @@
 ---
 name: prompt-analyzer
-description: Use when a user pastes or uploads a screenshot of an AI prompt found on social media, wants to check if a viral prompt is legit or overhyped, rate a prompt's practicality, understand what a prompt actually does, or save a refined version to their Notion database. Triggers on "analyze this prompt", "is this prompt legit", "rate this prompt", or any image pasted with no other context.
+description: Use when a user pastes or uploads a screenshot OR shares a link to an AI prompt found on social media (Facebook, X, Instagram, LinkedIn, Reddit, blogs), wants to check if a viral prompt is legit or overhyped, rate a prompt's practicality, understand what a prompt actually does, or save a refined version to their Notion database. Triggers on "analyze this prompt", "is this prompt legit", "rate this prompt", a pasted post URL, or any image pasted with no other context.
 ---
 
 # Prompt Analyzer
@@ -11,9 +11,9 @@ Extract prompt text from screenshots via vision, assess legitimacy (Legit / Vagu
 ## Workflow
 
 ```
-Screenshot pasted
+Screenshot pasted  OR  post link shared
       ↓
-[Extract] Read prompt text verbatim from image
+[Extract] Read prompt text — from image (vision) or link (fetch, with fallback)
       ↓
 [Analyze] Build full structured analysis
       ↓
@@ -26,9 +26,22 @@ feedback  → revise → re-present → loop
 
 ## Step 1: Extract
 
-Use vision to read the prompt text verbatim from the screenshot. If the text is unclear or cut off, tell the user and ask them to re-share or type the prompt manually.
+The prompt can arrive two ways — a screenshot or a link to a post. Detect which and extract accordingly.
+
+### From a screenshot
+Use vision to read the prompt text verbatim from the image. If the text is unclear or cut off, tell the user and ask them to re-share or type the prompt manually.
 
 If the user provided source info in their message (e.g. "from @username on Twitter"), capture it. Otherwise note it as unknown — you will ask during review.
+
+### From a link
+When the user pastes a URL to a post (Facebook, X, Instagram, LinkedIn, Reddit, a blog, etc.):
+
+1. **Capture the URL** — it becomes the `Source` for this entry.
+2. **Attempt to fetch** the post content with WebFetch, asking for the verbatim prompt text and the author's handle.
+3. **If the fetch succeeds**, use the returned text as the prompt and continue to Step 2.
+4. **If the fetch is blocked** — HTTP 403, a login wall, or empty/irrelevant content (common for Facebook and Instagram, which block automated reading) — do NOT guess the content. Tell the user the platform blocks automated reading, keep the URL as the `Source`, and ask them to paste the prompt text or drop a screenshot. Continue once they provide it.
+
+Never invent or hallucinate prompt text you could not actually read.
 
 ## Step 2: Analyze
 
@@ -50,7 +63,7 @@ Present exactly this structure:
 **📸 PROMPT ANALYSIS**
 
 **Title:** [5–8 word descriptive title]
-**Source:** [user-provided source, or ask: "Where did you find this? (e.g. @username on Twitter)"]
+**Source:** [the post URL if a link was provided; otherwise user-provided source, or ask: "Where did you find this? (e.g. @username on Twitter)"]
 
 ---
 
@@ -142,6 +155,7 @@ Practicality Score: X/10
 | Issue | Resolution |
 |---|---|
 | Screenshot unreadable | Ask user to re-share or type the prompt manually |
+| Link can't be fetched (403 / login wall) | Save the URL as `Source`, tell the user the platform (e.g. Facebook, Instagram) blocks automated reading, and ask them to paste the text or share a screenshot |
 | Multiple prompts in one image | Analyze each separately; ask approve/discard for each |
 | Source not provided | Ask "Where did you find this?" before saving |
 | Partial prompt visible | Note in analysis that extraction may be incomplete |

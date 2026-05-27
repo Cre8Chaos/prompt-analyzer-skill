@@ -45,7 +45,7 @@
 | `Prompt Text` | text | Verbatim original |
 | `Category` | select | Content, Automation, Analysis, Sales, Marketing, Customer Support, Research, Other |
 | `Use Case` | text | Free-text description |
-| `Source` | text | e.g. "Twitter / @username" or "Unknown" |
+| `Source` | text | A post URL (e.g. "https://www.facebook.com/share/p/...") , a handle like "Twitter / @username", or "Unknown" |
 | `Tags` | multi_select | JSON array: `'["ChatGPT", "Claude", "GPT-4", "n8n", "Marketing", "SEO", "Email", "Social Media", "AI Agent"]'` |
 | `Rating` | select | See star rating values below |
 | `Practicality Score` | number | Integer 1–10 |
